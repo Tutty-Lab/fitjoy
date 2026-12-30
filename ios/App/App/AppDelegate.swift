@@ -71,7 +71,7 @@ public class StreakWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve(pending ? ["route": "/streak"] : [:])
     }
     @objc func update(_ call: CAPPluginCall) {
-        let defaults = UserDefaults(suiteName: "group.com.tuttylab.fitjoy")
+        let defaults = UserDefaults(suiteName: "group.de.mehrwertgesundeunternehmen.fitjoy")
         defaults?.set(call.getArray("dates", String.self) ?? [], forKey: "activeDates")
         defaults?.set(call.getBool("signedIn") ?? false, forKey: "signedIn")
         defaults?.set(call.getString("language") ?? "de", forKey: "language")

@@ -21,9 +21,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(os.environ['RUNNER_TEMP']) / 'fitjoy-signing'
-BUNDLE = 'com.tuttylab.fitjoy'
+BUNDLE = 'de.mehrwertgesundeunternehmen.fitjoy'
 NAME = 'FitJoy'
-TEAM = '5MNN7PQYBD'
+TEAM = '2G885696M2'
 PROFILE = 'FitJoy App Store CI'
 API = 'https://api.appstoreconnect.apple.com/v1'
 
@@ -148,8 +148,8 @@ def install():
         data = plistlib.loads(command('security', 'cms', '-D', '-i', str(profile_path), output=True))
         if data['TeamIdentifier'] != [TEAM] or data['Entitlements']['application-identifier'] != TEAM + '.' + bundle:
             raise RuntimeError('Provisioning profile belongs to another team/application')
-        if 'group.com.tuttylab.fitjoy' not in data['Entitlements'].get('com.apple.security.application-groups', []):
-            raise RuntimeError('Enable group.com.tuttylab.fitjoy for ' + bundle + ' in Apple Developer before signing')
+        if 'group.de.mehrwertgesundeunternehmen.fitjoy' not in data['Entitlements'].get('com.apple.security.application-groups', []):
+            raise RuntimeError('Enable group.de.mehrwertgesundeunternehmen.fitjoy for ' + bundle + ' in Apple Developer before signing')
         for directory in [Path.home() / 'Library/MobileDevice/Provisioning Profiles',
                           Path.home() / 'Library/Developer/Xcode/UserData/Provisioning Profiles']:
             directory.mkdir(parents=True, exist_ok=True)

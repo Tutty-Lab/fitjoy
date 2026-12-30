@@ -24,7 +24,7 @@ def setup():
                 'relationships': {'bundleId': {'data': {'type': 'bundleIds', 'id': bundle['id']}}},
             }})
         print(f'{identifier}: registered, App Groups capability enabled.')
-    print('Assign group.com.tuttylab.fitjoy to both identifiers in Apple Developer.')
+    print('Assign group.de.mehrwertgesundeunternehmen.fitjoy to both identifiers in Apple Developer.')
 
 
 if __name__ == '__main__':

@@ -1,3 +1,10 @@
+# Move to new Apple account — 31 December 2026
+
+- New team `2G885696M2` (Individual). Old app `6836089248` stays on team `5MNN7PQYBD`, so the new account uses new identifiers:
+  app `de.mehrwertgesundeunternehmen.fitjoy`, widget `de.mehrwertgesundeunternehmen.fitjoy.streak`, App Group `group.de.mehrwertgesundeunternehmen.fitjoy` (registered and assigned to both App IDs).
+- Signing and upload run in this repo: `.github/workflows/ios-testflight.yml` with secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_API_KEY_P8` in `Tutty-Lab/FitJoy`. No dependency on nail-game.
+- Still needed: App Store Connect API access (Request Access), an API key, the app record in App Store Connect, then the workflow run.
+
 # App Store build refresh — 4 December 2026
 
 Latest requested action: upload a new build; do not investigate the earlier rejection.
@@ -23,7 +30,7 @@ Latest requested action: upload a new build; do not investigate the earlier reje
 
 - App Store Connect app: `6836089248`, current listing name `Fitjoy`.
 - Product name in the customer requirements: **Der Gleichgewichts-Code**. No listing rename has been requested.
-- Bundle ID: `com.tuttylab.fitjoy`; Apple team: `5MNN7PQYBD`.
+- Bundle ID (old account): `com.tuttylab.fitjoy`; Apple team: `5MNN7PQYBD`.
 - Version `1.0`, build `141`, uploaded successfully and processed as `VALID`; selected for the iOS version.
 - Native build source: `a61139d58144096e894859a6d984bf8d262e15fa`.
 - Successful upload: https://github.com/Tutty-Lab/nail-game/actions/runs/44196741467

@@ -1,7 +1,7 @@
 import WidgetKit
 import SwiftUI
 
-private let group = "group.com.tuttylab.fitjoy"
+private let group = "group.de.mehrwertgesundeunternehmen.fitjoy"
 private let ink = Color(red: 0.31, green: 0.13, blue: 0.04)
 
 struct StreakEntry: TimelineEntry {
