@@ -54,7 +54,7 @@ def prepare():
     info_locs = api('GET', f'/appInfos/{info["id"]}/appInfoLocalizations', token())['data']
     age = api('GET', f'/appInfos/{info["id"]}/ageRatingDeclaration', token())['data']
     review = api('GET', f'/appStoreVersions/{version["id"]}/appStoreReviewDetail', token()).get('data')
-    builds = api('GET', f'/builds?filter[app]={app_id}&filter[version]=141&limit=10', token())['data']
+    builds = api('GET', f'/builds?filter[app]={app_id}&filter[version]=111&limit=10', token())['data']
     patch('appStoreVersionLocalizations', german[0]['id'], {
         'description': DESCRIPTION,
         'keywords': 'Gleichgewicht,Balance,Übungen,Bewegung,Alltag,Koordination,Entspannung',
@@ -102,7 +102,7 @@ def prepare():
     valid = [build for build in builds if build['attributes']['processingState'] == 'VALID']
     if len(valid) == 1:
         patch('appStoreVersions', version['id'], relationships={'build': {'data': {'type': 'builds', 'id': valid[0]['id']}}})
-        print('Selected processed build 141.')
+        print('Selected processed build 111.')
     contact = json.loads(os.environ.get('FITJOY_REVIEW_CONTACT', '{}'))
     if contact:
         attributes = {**contact,
